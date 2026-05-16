@@ -39,12 +39,18 @@ def display_width(s):
 
 
 def cjk_wrap(text, width, initial_indent="", subsequent_indent=""):
-    """CJK 感知的文本换行，按显示宽度折行"""
+    """CJK 感知的文本换行，按显示宽度折行；\\n 作为强制断行"""
     lines = []
     indent = initial_indent
     line = indent
     line_w = display_width(indent)
     for ch in text:
+        if ch == "\n":
+            lines.append(line)
+            indent = subsequent_indent
+            line = indent
+            line_w = display_width(indent)
+            continue
         ch_w = 2 if unicodedata.east_asian_width(ch) in ("W", "F") else 1
         if line_w + ch_w > width:
             lines.append(line)

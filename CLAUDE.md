@@ -32,7 +32,7 @@ python wallstreetcn_com/wscn.py -n 5 --json         # JSON 输出
 
 ## Key Technical Details
 
-- **CJK 宽度处理**: `display_width()` 和 `cjk_wrap()` 用 `unicodedata.east_asian_width` 计算中文双宽度字符，替代 `textwrap.wrap` 以防行溢出
+- **CJK 宽度处理**: `display_width()` 和 `cjk_wrap()` 用 `unicodedata.east_asian_width` 计算中文双宽度字符，替代 `textwrap.wrap` 以防行溢出。`cjk_wrap` 会把 `\n` 当作强制断行（应用 `subsequent_indent`），调用方传含 `\n` 的文本是安全的——若产出的行嵌着 `\n`，`stdscr.addnstr` 会把它当真换行处理，撑出额外屏幕行并被后续 `display_lines` 覆盖（在 cls 项目踩过这个坑）
 - **频道映射**: `CHANNEL_MAP` 将中文名（要闻/A股/美股/港股/外汇/商品/债券/科技）映射为 API channel 参数
 - **重要性标记**: API 返回 `score` 字段：1=普通，2=重要（红色），3=非常重要（加粗红色）
 - **财经日历**: `is_calendar=true` 的条目额外有 `wscn_ticker` 和 `calendar_key`，数据解读 URL 为 `wallstreetcn.com/data-analyse/{ticker}/{MacrodataSuffix}`
